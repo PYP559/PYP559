@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Plumitas & Plumas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background-color: #f8f8f8;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    header p {
+      font-style: italic;
+      margin: 5px 0 0 0;
+    }
+    section {
+      padding: 20px;
+    }
+    h2 {
+      border-bottom: 2px solid #000;
+      padding-bottom: 5px;
+    }
+    .producto {
+      margin: 10px 0;
+    }
+    button {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    #lista-pedido {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Plumitas & Plumas – Huevos frescos y productos para tus aves</h1>
+  <p>✨ Desde el huevo hasta el vuelo ✨</p>
+</header>
+
+<section id="huevos">
+  <h2>Huevos</h2>
+
+  <div class="producto">
+    <h3>Huevos fértiles de Ayam Cemani - $9.000</h3>
+    <button onclick="agregarProducto('Huevos fértiles de Ayam Cemani', 9000)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Huevos de codorniz para consumo - $3.000</h3>
+    <button onclick="agregarProducto('Huevos de codorniz para consumo', 3000)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Huevos de gallina 30 unidades - $10.000</h3>
+    <button onclick="agregarProducto('Huevos de gallina 30 unidades', 10000)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Huevos de codorniz fértiles MIXTOS - $4.500</h3>
+    <button onclick="agregarProducto('Huevos de codorniz fértiles MIXTOS', 4500)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Huevos de codorniz cocidos - $5.500</h3>
+    <button onclick="agregarProducto('Huevos de codorniz cocidos', 5500)">Agregar al pedido</button>
+  </div>
+</section>
+
+<section id="vitaminas">
+  <h2>Vitaminas y suplementos</h2>
+
+  <div class="producto">
+    <h3>Vitaminas VeterVit 50G - $3.000</h3>
+    <button onclick="agregarProducto('Vitaminas VeterVit 50G', 3000)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Vitaminas VeterVit 100G - $5.990</h3>
+    <button onclick="agregarProducto('Vitaminas VeterVit 100G', 5990)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Levantel 46% - $9.990</h3>
+    <button onclick="agregarProducto('Levantel 46%', 9990)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Azovetril 250ml - $19.990</h3>
+    <button onclick="agregarProducto('Azovetril 250ml', 19990)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Azovetril 1 Litro - $37.990</h3>
+    <button onclick="agregarProducto('Azovetril 1 Litro', 37990)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Ampolleta de cerámica 100W - $5.990</h3>
+    <button onclick="agregarProducto('Ampolleta de cerámica 100W', 5990)">Agregar al pedido</button>
+  </div>
+</section>
+
+<section id="codornices">
+  <h2>Codornices</h2>
+
+  <div class="producto">
+    <h3>Codornices empezando postura - $4.500</h3>
+    <button onclick="agregarProducto('Codornices empezando postura', 4500)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Codornices recién nacidas (HASTA 10 DÍAS) - $1.000</h3>
+    <button onclick="agregarProducto('Codornices recién nacidas (HASTA 10 DÍAS)', 1000)">Agregar al pedido</button>
+  </div>
+
+  <div class="producto">
+    <h3>Codornices SIN SEXAR - $3.000</h3>
+    <button onclick="agregarProducto('Codornices SIN SEXAR', 3000)">Agregar al pedido</button>
+  </div>
+</section>
+
+<section id="pedido">
+  <h2>Tu pedido</h2>
+  <div id="lista-pedido">No hay productos en el pedido.</div>
+  <button onclick="enviarWhatsApp()">Concretar compra por WhatsApp</button>
+</section>
+
+<script>
+  const productos = [];
+
+  function agregarProducto(nombre, precio) {
+    productos.push({ nombre, precio });
+    actualizarLista();
+  }
+
+  function actualizarLista() {
+    const lista = document.getElementById('lista-pedido');
+    if (productos.length === 0) {
+      lista.innerHTML = 'No hay productos en el pedido.';
+    } else {
+      lista.innerHTML = productos.map(p => `${p.nombre} - $${p.precio}`).join('<br>');
+    }
+  }
+
+  function enviarWhatsApp() {
+    if (productos.length === 0) {
+      alert('No hay productos en el pedido.');
+      return;
+    }
+    const mensaje = productos.map(p => `${p.nombre} - $${p.precio}`).join('%0A');
+    const numero = '+56957279168';
+    window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
